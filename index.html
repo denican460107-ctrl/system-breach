@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Uyarısı</title>
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  padding: 20px;
+}
+#ekran {
+  white-space: pre-line;
+}
+</style>
+</head>
+<body>
+
+<div id="ekran"></div>
+
+<script>
+const satirlar = [
+"⚠️ KRİTİK GÜVENLİK İHLALİ ⚠️",
+"",
+"Cihaz: Android",
+"IP: 185.xxx.xxx.xxx",
+"Konum: TÜRKİYE",
+"",
+"Kamera erişimi: AKTİF",
+"Mikrofon: DİNLENİYOR",
+"Galeri: TARAMA",
+"Telegram verileri: KOPYALANIYOR",
+"",
+"❗ YETKİSİZ ERİŞİM TESPİT EDİLDİ ❗",
+"",
+"3... 2... 1..."
+];
+
+let i = 0;
+const ekran = document.getElementById("ekran");
+
+function yaz() {
+  if (i < satirlar.length) {
+    ekran.innerHTML += satirlar[i] + "\n";
+    i++;
+    setTimeout(yaz, 700);
+  } else {
+    setTimeout(() => {
+      ekran.innerHTML += "\n😂 ŞAKA LAN 😂\n(Zararsızdır)";
+    }, 2000);
+  }
+}
+
+yaz();
+</script>
+
+</body>
+</html>
